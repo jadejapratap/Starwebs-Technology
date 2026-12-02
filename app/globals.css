@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { background: #F5F7FA; color: #0F1B3D; }
+:focus-visible { outline: 3px solid #3A5BFF; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+@keyframes grow { from { width: 0; } }
+.bar { animation: grow 1.2s ease-out 0.3s backwards; }
