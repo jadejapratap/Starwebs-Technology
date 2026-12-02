@@ -3,12 +3,31 @@ import { useState } from "react";
 import { site } from "@/lib/site";
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", store: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", store: "", message: "", website: "" });
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [error, setError] = useState("");
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
-  const text = encodeURIComponent(
-    `Hi Starwebs, I'm ${form.name}. Store: ${form.store || "-"}. ${form.message}`
-  );
+  async function onSubmit(e) {
+    e.preventDefault();
+    setStatus("sending");
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      setStatus("sent");
+      setForm({ name: "", email: "", store: "", message: "", website: "" });
+    } catch (err) {
+      setError(err.message);
+      setStatus("error");
+    }
+  }
+
   const field = "w-full rounded-lg border border-ink/25 bg-white px-4 py-3 focus:border-signal";
 
   return (
@@ -21,25 +40,44 @@ export default function Contact() {
           </p>
           <p className="mt-6"><a className="font-medium underline" href={`mailto:${site.email}`}>{site.email}</a></p>
           <p className="mt-2"><a className="font-medium underline" href={site.linkedin}>LinkedIn</a></p>
+          <a
+            href={`https://wa.me/${site.whatsapp}`}
+            target="_blank" rel="noreferrer"
+            className="mt-6 inline-block rounded-full border border-ink/25 px-6 py-3 font-medium hover:border-ink"
+          >
+            Chat on WhatsApp
+          </a>
         </div>
-        <div className="space-y-4">
+
+        <form onSubmit={onSubmit} className="space-y-4">
           <label className="block text-sm font-medium">Your name
-            <input className={`${field} mt-1`} value={form.name} onChange={set("name")} />
+            <input required className={`${field} mt-1`} value={form.name} onChange={set("name")} />
+          </label>
+          <label className="block text-sm font-medium">Your email
+            <input required type="email" className={`${field} mt-1`} value={form.email} onChange={set("email")} />
           </label>
           <label className="block text-sm font-medium">Store link
             <input className={`${field} mt-1`} placeholder="yourstore.myshopify.com" value={form.store} onChange={set("store")} />
           </label>
           <label className="block text-sm font-medium">What do you need?
-            <textarea rows={4} className={`${field} mt-1`} value={form.message} onChange={set("message")} />
+            <textarea required rows={4} className={`${field} mt-1`} value={form.message} onChange={set("message")} />
           </label>
-          <a
-            href={`https://wa.me/${site.whatsapp}?text=${text}`}
-            target="_blank" rel="noreferrer"
-            className="inline-block rounded-full bg-signal px-6 py-3 font-medium text-white hover:bg-ink"
+          {/* Honeypot field, hidden from people */}
+          <input
+            type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+            className="absolute left-[-9999px]" value={form.website} onChange={set("website")}
+          />
+          <button
+            type="submit" disabled={status === "sending"}
+            className="rounded-full bg-signal px-6 py-3 font-medium text-white hover:bg-ink disabled:opacity-60"
           >
-            Send on WhatsApp
-          </a>
-        </div>
+            {status === "sending" ? "Sending..." : "Send message"}
+          </button>
+          <p role="status" aria-live="polite" className="text-sm">
+            {status === "sent" && <span className="text-green-700">Message sent. We will reply within one working day.</span>}
+            {status === "error" && <span className="text-red-700">{error}</span>}
+          </p>
+        </form>
       </div>
     </section>
   );
