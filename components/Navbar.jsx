@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 
-const links = [["Services", "#services"], ["Work", "#work"], ["About", "#about"], ["Contact", "#contact"]];
+const links = [["Services", "#services"], ["Apps", "#apps"], ["About", "#about"], ["Contact", "#contact"]];
 
 export default function Navbar() {
   return (

@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 
-const skills = ["Shopify Liquid", "JavaScript and React", "Next.js", "Storefront and Admin APIs", "Theme performance", "Checkout customization"];
+const skills = ["Shopify Liquid", "JavaScript and React", "Shopify app development", "Storefront and Admin APIs", "Theme performance", "Checkout customization"];
 
 export default function About() {
   return (

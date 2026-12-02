@@ -6,7 +6,7 @@ const body = DM_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata = {
   title: "Starwebs Technology | Shopify Developer in Ahmedabad",
-  description: "Shopify store setup, theme customization, speed optimization and headless storefronts by Starwebs Technology, Ahmedabad.",
+  description: "Shopify store setup, theme customization, speed optimization and Shopify apps by Starwebs Technology, Ahmedabad.",
 };
 
 export default function RootLayout({ children }) {

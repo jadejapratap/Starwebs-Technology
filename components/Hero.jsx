@@ -21,7 +21,7 @@ export default function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#contact" className="rounded-full bg-signal px-6 py-3 font-medium text-white hover:bg-ink">Start a project</a>
-          <a href="#work" className="rounded-full border border-ink/25 px-6 py-3 font-medium hover:border-ink">See our work</a>
+          <a href="#apps" className="rounded-full border border-ink/25 px-6 py-3 font-medium hover:border-ink">See our apps</a>
         </div>
       </div>
 
